@@ -260,6 +260,13 @@ html,body{background:#ffffff}body{font-family:'DM Sans',Arial,sans-serif;font-we
  .mobile-experience-jump a:hover{background:#f4f7ff;text-decoration:none}
  #experience .metrics-three .metric strong,#experience .metrics-three .metric .metric-range{color:var(--blue)}
 }
+
+/* Mobile-only editorial copy trial. Existing desktop styles remain unchanged. */
+@media(max-width:650px){
+ #services .group-link{display:none}
+ #services .mobile-collaboration-cta{display:flex;justify-content:center;margin-top:18px}
+ #services .mobile-collaboration-cta .button{width:100%;max-width:100%;justify-content:center}
+}
 </style></head><body><header class="wrap nav"><a href="#home" class="brand" aria-label="Ekaterina, home">ekaterina<span>.</span></a><nav aria-label="Main navigation"><a href="#services">Collaboration</a><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#about">About</a><a class="contact-link" href="#contact">Get in touch</a></nav></header>
 <main id="home"><section class="hero wrap"><div class="hero-meta eyebrow"><span>International background · Tourism &amp; Hospitality · Cross-cultural projects</span><span>Riga / Working internationally</span></div><div class="hero-grid"><div><h1 class="hero-title-new">Putting international experience <em>to work for your project.</em></h1><div class="hero-copy"><p>I help hotels, businesses and cultural projects welcome international guests, find partners abroad and reach new audiences. I draw on my work in Nordic markets, tourism and hospitality, and with French-speaking audiences.</p><a class="button" href="#contact">Get in touch</a></div></div><figure class="editorial-photo hero-photo"><img src="https://images.pexels.com/photos/32777223/pexels-photo-32777223.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=768" srcset="https://images.pexels.com/photos/32777223/pexels-photo-32777223.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/32777223/pexels-photo-32777223.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=768 768w, https://images.pexels.com/photos/32777223/pexels-photo-32777223.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400 1400w" sizes="(max-width: 650px) calc(100vw - 40px), (max-width: 1380px) 40vw, 540px" alt="Cyclist and pedestrians among colourful buildings in Copenhagen" fetchpriority="high" decoding="async"></figure></div></section>
 
@@ -278,5 +285,27 @@ html,body{background:#ffffff}body{font-family:'DM Sans',Arial,sans-serif;font-we
   else{projects.before(exp);projectLink.before(expLink);exp.querySelector('.section-head .eyebrow').textContent='02 / Experience';projects.querySelector('.section-head .eyebrow').textContent='03 / Projects';}
  }
  layout();if(mq.addEventListener)mq.addEventListener('change',layout);else mq.addListener(layout);
+})();
+</script>
+<script>
+(function(){
+ const mq=window.matchMedia('(max-width: 650px)');
+ const changes=[[".hero-title-new","Connecting people, places <em>and opportunities across cultures.</em>"],[".hero-copy p","I work with hotels, businesses and cultural initiatives to develop meaningful experiences, international partnerships and new opportunities for growth."],[".hero-copy .button","Explore collaboration"],["#services h2","Where we can <span class=\"serif\">work together.</span>"],["#services .service-group:nth-child(1) .group-item:nth-child(1) p","Develop memorable guest experiences, improve service concepts and create new activities for hotels, venues and events."],["#services .service-group:nth-child(1) .group-item:nth-child(2) p","Create purposeful business and cultural visits that connect teams with local partners, businesses and communities."],["#services .service-group:nth-child(2) .group-head h3","Creative &amp; cross-cultural projects"],["#services .service-group:nth-child(2) .group-item:nth-child(1) h4","Cross-cultural integration"],["#services .service-group:nth-child(2) .group-item:nth-child(1) p","Develop welcome programmes and meaningful connections for international teams and communities."],["#services .service-group:nth-child(2) .group-item:nth-child(2) p","Turn ideas into clear concepts, thematic events and active communities — from development to launch."],["#services .service-group:nth-child(3) .group-item:nth-child(1) p","Identify potential partners abroad, bridge cultural differences and establish practical ways to work together."],["#services .service-group:nth-child(3) .group-item:nth-child(2) p","Explore new audiences and markets, adapt offers and identify opportunities for international growth."],["#services .service-group:nth-child(3) .group-item:nth-child(3) p","Develop content, visual identity, photography and digital campaigns for international audiences."],["#experience .metric:nth-child(1) p","Rooms at Clarion Hotel The HUB — contributed to the pre-opening and launch of food and beverage services."],["#experience .metric:nth-child(2) p","Guests at large-scale Oslo events — coordinated food and beverage service."],["#experience .metric:nth-child(3) p","Website traffic growth in four months at Alliance Française through content, SEO and advertising."],["#work .project:nth-child(1) p","My independent initiative exploring relocation, cross-cultural adaptation and new directions for people building a life or project abroad."],["#work .project:nth-child(2) p","An independent online social club I created around shared interests, life transitions and meaningful exchange."],["#contact .contact-grid > div > p:first-child","I’m open to developing new projects, improving existing concepts and building international partnerships across hospitality, business and culture."],["#contact .collaboration-options span:nth-child(1)","Concept &amp; strategy development"],["#contact .collaboration-options span:nth-child(2)","Project development &amp; management"],["#contact .collaboration-options span:nth-child(4)","International business development"],["#contact .contact-grid > div > p:nth-of-type(2)","Tell me what you are working on and what we could create together."]].map(([selector,mobile])=>{
+  const element=document.querySelector(selector);
+  return element?{element,mobile,desktop:element.innerHTML}:null;
+ }).filter(Boolean);
+ const jump=document.querySelector('.mobile-experience-jump');
+ const cta=document.createElement('div');
+ cta.className='mobile-collaboration-cta';
+ cta.style.display='none';
+ cta.innerHTML='<a class="button" href="#contact">Explore collaboration</a>';
+ jump.before(cta);
+ function updateMobileCopy(){
+  changes.forEach(({element,mobile,desktop})=>{element.innerHTML=mq.matches?mobile:desktop});
+  cta.style.display=mq.matches?'':'none';
+  document.querySelector('.hero-copy .button').setAttribute('href',mq.matches?'#services':'#contact');
+ }
+ updateMobileCopy();
+ if(mq.addEventListener)mq.addEventListener('change',updateMobileCopy);else mq.addListener(updateMobileCopy);
 })();
 </script></body></html>
