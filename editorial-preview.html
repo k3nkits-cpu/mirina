@@ -232,12 +232,13 @@ html,body{background:#ffffff}body{font-family:'DM Sans',Arial,sans-serif;font-we
 
 /* One set of hero credentials, reordered visually on small screens. */
 @media(max-width:650px){
- .hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "credentials" "intro" "photo";row-gap:0}
+ .hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "intro" "credentials" "photo";row-gap:0}
  .hero-grid,.hero-grid>div:first-child{display:contents}
  .hero h1.hero-title-new{grid-area:heading}
  .hero>.hero-meta{grid-area:credentials;display:flex;flex-direction:column;gap:6px;border-left:2px solid var(--blue);padding:1px 0 1px 11px;margin:0 0 18px;font-size:12px;line-height:1.45;letter-spacing:0;color:var(--blue);font-weight:500;text-transform:none}
  .hero>.hero-meta span:last-child{font-size:12px;font-weight:400;color:#526174}
  .hero-copy{grid-area:intro;margin-bottom:20px}
+ .hero-copy .button{display:none}
  .hero-photo{grid-area:photo}
 }
 @media(max-width:650px){.group-link,.project-link,.contact .button{gap:0}}
