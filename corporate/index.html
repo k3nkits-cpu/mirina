@@ -16,7 +16,15 @@
 @media(max-width:850px){.hero-grid,.intro,.blueprint-head,.about{grid-template-columns:1fr}.hero{padding-block:72px}.hero-side{max-width:450px;gap:20px}.nav-links{gap:15px}.card-body{grid-template-columns:34px 1fr;padding:22px;gap:9px}.impact-list{gap:15px}.solution{grid-template-columns:35px 1fr 1.2fr;gap:18px}.about-photo{min-height:300px}}
 @media(max-width:600px){.nav{flex-wrap:wrap;gap:14px;padding-block:16px}.nav-links{justify-content:space-between;width:100%;font-size:12px;gap:12px}.nav-button{min-height:36px;padding:6px 11px}.hero{padding-block:58px}.hero h1{font-size:clamp(48px,11vw,70px)}.hero-side{padding-left:17px}.hero-side .button{margin-top:20px}.intro{gap:16px}.impact-list,.cards{grid-template-columns:1fr;gap:20px}.card-photo{aspect-ratio:1.9/1}.impact-list li{font-size:17px}.contact-strip,.contact-grid{display:flex;align-items:flex-start;flex-direction:column;gap:19px}.solution{grid-template-columns:33px 1fr;gap:8px 14px;padding-block:23px}.solution p{grid-column:2}.section{padding-block:58px}.together p{font-size:18px}.about-photo{min-height:260px;aspect-ratio:5/4}.footer .wrap{flex-direction:column;align-items:flex-start}.contact h2{max-width:unset}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-#reviews{background:#fff;text-align:center;color:#191919}#reviews h2{font: bold italic clamp(36px,3.3vw,60px)/1.15 var(--serif);letter-spacing:-.02em;margin:0 0 clamp(44px,7vw,125px)}.quotes{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(28px,4vw,82px);align-items:start}.quotes figure{margin:0;font:italic clamp(17px,1.22vw,23px)/1.5 var(--sans)}.quotes blockquote{margin:0 0 12px}.quotes strong{display:block;font-style:normal}@media(max-width:1100px){.quotes{grid-template-columns:1fr 1fr;gap:46px}}@media(max-width:650px){.quotes{grid-template-columns:1fr;gap:36px}}</style>
+#reviews{background:#fcf8f6;padding-block:clamp(44px,5vw,76px)}
+#reviews h2{font:italic 400 clamp(36px,4vw,56px)/1.15 var(--serif);letter-spacing:-.025em;color:#ac345e;margin:0 0 clamp(26px,3vw,40px)}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(36px,5vw,76px);row-gap:36px}
+.quotes figure{margin:0;border-top:1px solid #dfc7ca;padding-top:24px;display:flex;flex-direction:column}
+.quotes blockquote{margin:0 0 22px;font:400 clamp(19px,1.55vw,22px)/1.52 var(--serif);color:var(--ink)}
+.quotes figcaption{margin-top:auto;color:#62635e;font:14px/1.55 var(--sans)}
+.quotes strong{display:block;color:var(--dark);font-size:15px;margin-bottom:2px}
+@media(max-width:740px){.quotes{grid-template-columns:1fr;row-gap:26px}.quotes figure{padding-top:18px}.quotes blockquote{margin-bottom:16px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
